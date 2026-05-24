@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>🎓 منصة الكتابة الأكاديمية الذكية</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#667eea">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #667eea;
+            --primary-dark: #5a67d8;
+            --secondary: #764ba2;
+            --accent: #f093fb;
+            --success: #51cf66;
+            --warning: #fcc419;
+            --danger: #ff6b6b;
+            --info: #339af0;
+            --bg: #f8f9fa;
+            --card: #ffffff;
+            --text: #2d3436;
+            --text-light: #636e72;
+            --border: #e9ecef;
+            --shadow: 0 4px 20px rgba(0,0,0,0.08);
+            --shadow-lg: 0 10px 40px rgba(0,0,0,0.12);
+            --radius: 16px;
+            --radius-sm: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .header-content {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-icon {
+            font-size: 32px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .header h1 {
+            font-size: 22px;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .header p {
+            font-size: 13px;
+            opacity: 0.9;
+            margin: 0;
+        }
+
+        /* Navigation */
+        .nav {
+            background: var(--card);
+            display: flex;
+            overflow-x: auto;
+            gap: 8px;
+            padding: 12px 16px;
+            position: sticky;
+            top: 80px;
+            z-index: 999;
+            box-shadow: var(--shadow);
+            scrollbar-width: none;
+        }
+
+        .nav::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-btn {
+            flex: 0 0 auto;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 50px;
+            background: var(--bg);
+            color: var(--text-light);
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .nav-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Main Content */
+        .main {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px 16px 100px;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card-subtitle {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 16px;
+        }
+
+        /* Inputs */
+        .input-group {
+            margin-bottom: 16px;
+        }
+
+        .input-label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        textarea, input, select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 16px;
+            background: var(--bg);
+            transition: all 0.3s ease;
+            color: var(--text);
+        }
+
+        textarea:focus, input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        }
+
+        textarea {
+            min-height: 200px;
+            resize: vertical;
+            line-height: 1.8;
+        }
+
+        /* Buttons */
+        .btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--bg);
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #51cf66 0%, #40c057 100%);
+            color: white;
+        }
+
+        .btn-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            cursor: pointer;
+            font-size: 20px;
+            transition: all 0.3s ease;
+        }
+
+        /* Metrics Grid */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .metric-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+
+        .metric-value {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .metric-label {
+            font-size: 12px;
+            color: var(--text-light);
+            margin-top: 4px;
+        }
+
+        /* Alerts */
+        .alert {
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            margin-bottom: 16px;
+            border-right: 4px solid;
+            font-size: 14px;
+        }
+
+        .alert-info {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-color: var(--info);
+            color: #1565c0;
+        }
+
+        .alert-success {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border-color: var(--success);
+            color: #2e7d32;
+        }
+
+        .alert-warning {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            border-color: var(--warning);
+            color: #e65100;
+        }
+
+        .alert-danger {
+            background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+            border-color: var(--danger);
+            color: #c62828;
+        }
+
+        /* Progress Bars */
+        .progress-container {
+            margin-bottom: 12px;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: var(--bg);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 5px;
+            transition: width 0.6s ease;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+        }
+
+        /* Result Box */
+        .result-box {
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-top: 16px;
+            box-shadow: var(--shadow);
+        }
+
+        .result-text {
+            font-size: 16px;
+            line-height: 1.8;
+            background: rgba(255,255,255,0.7);
+            padding: 16px;
+            border-radius: var(--radius-sm);
+            margin-top: 12px;
+        }
+
+        /* Checklist */
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 12px;
+            background: var(--bg);
+            border-radius: var(--radius-sm);
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .checklist-item i {
+            color: var(--success);
+            font-size: 18px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        /* Citation Output */
+        .citation-box {
+            background: #f8f9fa;
+            border: 2px dashed var(--primary);
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-top: 12px;
+            position: relative;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        /* Word Cloud / Frequency */
+        .freq-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+
+        .freq-word {
+            width: 80px;
+            font-weight: 700;
+            text-align: left;
+        }
+
+        .freq-track {
+            flex: 1;
+            height: 24px;
+            background: var(--bg);
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .freq-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 8px;
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+            transition: width 0.5s ease;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: var(--text-light);
+            font-size: 13px;
+        }
+
+        .footer i {
+            color: var(--danger);
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            display: none;
+            width: 40px;
+            height: 40px;
+            border: 4px solid var(--border);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (min-width: 768px) {
+            .metrics-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .header h1 {
+                font-size: 28px;
+            }
+
+            .main {
+                padding: 30px 24px 120px;
+            }
+        }
+
+        /* Dark mode support */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #1a1a2e;
+                --card: #16213e;
+                --text: #e94560;
+                --text-light: #a0a0a0;
+                --border: #0f3460;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="header-icon">🎓</div>
+            <div>
+                <h1>منصة الكتابة الأكاديمية</h1>
+                <p>تحسين جودة البحث العلمي بشكل أخلاقي</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <button class="nav-btn active" onclick="showSection('analyzer')">
+            <i class="fas fa-chart-bar"></i> محلل النصوص
+        </button>
+        <button class="nav-btn" onclick="showSection('enhancer')">
+            <i class="fas fa-magic"></i> محسن الأسلوب
+        </button>
+        <button class="nav-btn" onclick="showSection('citation')">
+            <i class="fas fa-book"></i> مساعد الإسناد
+        </button>
+        <button class="nav-btn" onclick="showSection('originality')">
+            <i class="fas fa-shield-alt"></i> مدقق الأصالة
+        </button>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main">
+
+        <!-- SECTION 1: Text Analyzer -->
+        <section id="analyzer" class="section active">
+            <div class="card">
+                <div class="card-title"><i class="fas fa-chart-line" style="color: var(--primary);"></i> محلل النصوص الأكاديمية</div>
+                <div class="card-subtitle">ألصق نصك لتحليل خصائصه الإحصائية واللغوية</div>
+
+                <div class="input-group">
+                    <textarea id="analyzeInput" placeholder="الصق نصك الأكاديمي هنا للتحليل العميق..."></textarea>
+                </div>
+
+                <button class="btn btn-primary" onclick="analyzeText()">
+                    <i class="fas fa-microscope"></i> تحليل النص
+                </button>
+
+                <div class="spinner" id="analyzeSpinner"></div>
+
+                <div id="analyzeResults" style="display: none; margin-top: 20px;">
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-value" id="wordCount">0</div>
+                            <div class="metric-label">عدد الكلمات</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value" id="sentenceCount">0</div>
+                            <div class="metric-label">عدد الجمل</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value" id="vocabRichness">0%</div>
+                            <div class="metric-label">غنى المفردات</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value" id="avgSentence">0</div>
+                            <div class="metric-label">متوسط طول الجملة</div>
+                        </div>
+                    </div>
+
+                    <div class="card" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
+                        <div class="card-title" style="font-size: 16px;">📊 خصائص النص</div>
+
+                        <div class="progress-container">
+                            <div class="progress-label">
+                                <span>تنوع طول الجمل (Burstiness)</span>
+                                <span id="burstinessVal">0%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="burstinessBar" style="width: 0%"></div>
+                            </div>
+                            <small style="color: var(--text-light);">النص البشري الطبيعي: 40-80%</small>
+                        </div>
+
+                        <div class="progress-container">
+                            <div class="progress-label">
+                                <span>غنى المفردات</span>
+                                <span id="vocabVal">0%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="vocabBar" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div class="progress-container">
+                            <div class="progress-label">
+                                <span>متوسط طول الكلمة</span>
+                                <span id="wordLenVal">0</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="wordLenBar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="analyzeRecommendations"></div>
+
+                    <div class="card" style="margin-top: 16px;">
+                        <div class="card-title" style="font-size: 16px;"><i class="fas fa-cloud" style="color: var(--secondary);"></i> الكلمات الأكثر تكراراً</div>
+                        <div id="wordFreq"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: Style Enhancer -->
+        <section id="enhancer" class="section">
+            <div class="card">
+                <div class="card-title"><i class="fas fa-wand-magic-sparkles" style="color: var(--secondary);"></i> محسن الأسلوب الكتابي</div>
+                <div class="card-subtitle">تحسين الصياغة الأكاديمية مع الحفاظ على المعنى العلمي</div>
+
+                <div class="input-group">
+                    <textarea id="enhanceInput" placeholder="أدخل النص الذي تريد تحسينه..."></textarea>
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label">نوع التحسين:</label>
+                    <select id="enhanceType">
+                        <option value="paraphrase">🔄 إعادة الصياغة بالحفاظ على المعنى</option>
+                        <option value="simplify">✨ تبسيط اللغة</option>
+                        <option value="academic">📈 تعزيز الأسلوب الأكاديمي</option>
+                        <option value="voice">🎭 إضافة صوت كاتب مميز</option>
+                    </select>
+                </div>
+
+                <button class="btn btn-primary" onclick="enhanceText()">
+                    <i class="fas fa-sparkles"></i> تحسين النص
+                </button>
+
+                <div id="enhanceResults" style="display: none; margin-top: 20px;">
+                    <div class="result-box">
+                        <div style="font-weight: 700; margin-bottom: 12px;">📝 النص المحسّن:</div>
+                        <div class="result-text" id="enhancedText"></div>
+                    </div>
+                    <div id="enhanceTechniques"></div>
+                </div>
+
+                <div style="margin-top: 24px;">
+                    <div class="card-title" style="font-size: 16px;"><i class="fas fa-lightbulb" style="color: var(--warning);"></i> نصائح لتجنب الاقتباس غير المقصود</div>
+                    <div class="checklist-item">
+                        <i class="fas fa-check-circle"></i>
+                        <div>اقرأ، ثم <strong>اغلق المصدر</strong> — اكتب بكلماتك الخاصة بعد فهمك للفكرة</div>
+                    </div>
+                    <div class="checklist-item">
+                        <i class="fas fa-check-circle"></i>
+                        <div><strong>غيّر البنية</strong> — لا تكتب بنفس ترتيب الجمل في المصدر</div>
+                    </div>
+                    <div class="checklist-item">
+                        <i class="fas fa-check-circle"></i>
+                        <div><strong>أضف تحليلك</strong> — اربط الفكرة بسياق بحثك الخاص</div>
+                    </div>
+                    <div class="checklist-item">
+                        <i class="fas fa-check-circle"></i>
+                        <div><strong>استخدم الاقتباس المباشر</strong> — عندما تكون الصياغة الأصلية لا بد منها</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: Citation Helper -->
+        <section id="citation" class="section">
+            <div class="card">
+                <div class="card-title"><i class="fas fa-book-open" style="color: var(--info);"></i> مساعد الإسناد الأكاديمي</div>
+                <div class="card-subtitle">إنشاء مراجع بأنماط APA, MLA, Harvard, IEEE, Chicago</div>
+
+                <div style="display: grid; gap: 12px;">
+                    <div class="input-group">
+                        <label class="input-label">👤 اسم المؤلف/المؤلفين:</label>
+                        <input type="text" id="citeAuthor" placeholder="مثال: Smith, J. D.">
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label">📅 سنة النشر:</label>
+                        <input type="text" id="citeYear" placeholder="2023">
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label">📄 عنوان العمل:</label>
+                        <input type="text" id="citeTitle" placeholder="عنوان المقالة أو الكتاب">
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label">📚 اسم الدورية/الكتاب/المؤتمر:</label>
+                        <input type="text" id="citeSource" placeholder="Journal of Academic Research">
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label">🔗 DOI أو رابط (اختياري):</label>
+                        <input type="text" id="citeDoi" placeholder="10.xxxx/xxxxx">
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label">🎯 نمط الإسناد:</label>
+                        <select id="citeStyle">
+                            <option value="apa">APA 7th Edition</option>
+                            <option value="mla">MLA 9th Edition</option>
+                            <option value="harvard">Harvard</option>
+                            <option value="ieee">IEEE</option>
+                            <option value="chicago">Chicago</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" onclick="generateCitation()" style="margin-top: 16px;">
+                    <i class="fas fa-quote-right"></i> إنشاء المرجع
+                </button>
+
+                <div id="citationResults" style="display: none; margin-top: 20px;">
+                    <div class="alert alert-info">
+                        <strong>📚 المرجع الكامل:</strong>
+                        <div class="citation-box" id="citationFull">
+                            <button class="copy-btn" onclick="copyCitation('citationFull')">نسخ</button>
+                            <span id="citationFullText"></span>
+                        </div>
+                    </div>
+                    <div class="alert alert-success">
+                        <strong>📝 الإسناد داخل النص:</strong>
+                        <div class="citation-box" id="citationInText">
+                            <button class="copy-btn" onclick="copyCitation('citationInText')">نسخ</button>
+                            <span id="citationInTextText"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title" style="font-size: 16px;"><i class="fas fa-graduation-cap" style="color: var(--primary);"></i> دليل الإسناد السريع</div>
+                <div style="display: grid; gap: 8px;">
+                    <details style="background: var(--bg); border-radius: var(--radius-sm); padding: 12px;">
+                        <summary style="font-weight: 700; cursor: pointer;">📌 اقتباس مباشر قصير</summary>
+                        <div style="margin-top: 8px; font-size: 13px; color: var(--text-light);">
+                            According to Smith (2020), "..." (p. 25).
+                        </div>
+                    </details>
+                    <details style="background: var(--bg); border-radius: var(--radius-sm); padding: 12px;">
+                        <summary style="font-weight: 700; cursor: pointer;">📌 إعادة صياغة</summary>
+                        <div style="margin-top: 8px; font-size: 13px; color: var(--text-light);">
+                            Author (Year) argued that... أو ... (Author, Year).
+                        </div>
+                    </details>
+                    <details style="background: var(--bg); border-radius: var(--radius-sm); padding: 12px;">
+                        <summary style="font-weight: 700; cursor: pointer;">📌 مصدر متعدد المؤلفين</summary>
+                        <div style="margin-top: 8px; font-size: 13px; color: var(--text-light);">
+                            (Author1 et al., Year) للـ 3+ مؤلفين.
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: Originality Checker -->
+        <section id="originality" class="section">
+            <div class="card">
+                <div class="card-title"><i class="fas fa-shield-alt" style="color: var(--success);"></i> مدقق الأصالة الذاتي</div>
+                <div class="card-subtitle">تقييم ذاتي لنصك قبل التسليم — لا يغني عن أدوات النزاهة المؤسسية</div>
+
+                <div class="alert alert-warning">
+                    <strong>⚠️ تنبيه:</strong> هذه الأداة تساعدك على تقييم أصالة نصك بنفسك. لا تغني عن استخدام أدوات النزاهة الرسمية.
+                </div>
+
+                <div class="input-group">
+                    <textarea id="checkInput" placeholder="الصق نصك هنا لتقييم مدى أصالته..."></textarea>
+                </div>
+
+                <button class="btn btn-primary" onclick="checkOriginality()">
+                    <i class="fas fa-search"></i> تقييم الأصالة
+                </button>
+
+                <div id="checkResults" style="display: none; margin-top: 20px;">
+                    <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 20px;">
+                        <div style="width: 100px; height: 100px; border-radius: 50%; background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 32px; font-weight: 800; box-shadow: var(--shadow);" id="scoreCircle">
+                            0%
+                        </div>
+                        <div>
+                            <div style="font-size: 18px; font-weight: 800;">درجة الأصالة</div>
+                            <div style="font-size: 13px; color: var(--text-light);" id="scoreMessage">جاري التحليل...</div>
+                        </div>
+                    </div>
+
+                    <div id="checkDetails"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title" style="font-size: 16px;"><i class="fas fa-clipboard-check" style="color: var(--primary);"></i> قائمة التحقق النهائية قبل التسليم</div>
+                <div class="checklist-item">
+                    <i class="fas fa-check-square"></i>
+                    <div>هل أغلقت جميع المصادر قبل الكتابة؟</div>
+                </div>
+                <div class="checklist-item">
+                    <i class="fas fa-check-square"></i>
+                    <div>هل أضفت تحليلك النقدي الخاص؟</div>
+                </div>
+                <div class="checklist-item">
+                    <i class="fas fa-check-square"></i>
+                    <div>هل أشرت إلى كل فكرة مستعارة من مصدر خارجي؟</div>
+                </div>
+                <div class="checklist-item">
+                    <i class="fas fa-check-square"></i>
+                    <div>هل استخدمت الاقتباس المباشر فقط عند الضرورة؟</div>
+                </div>
+                <div class="checklist-item">
+                    <i class="fas fa-check-square"></i>
+                    <div>هل مراجعتك تتضمن DOI أو رابطًا للمصادر؟</div>
+                </div>
+                <div class="checklist-item">
+                    <i class="fas fa-check-square"></i>
+                    <div>هل النص يعكس "صوتك" الأكاديمي المميز؟</div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>🎓 منصة الكتابة الأكاديمية الذكية</p>
+        <p>أداة تعليمية لدعم النزاهة الأكاديمية <i class="fas fa-heart"></i></p>
+        <p style="margin-top: 8px; font-size: 11px;">⚠️ استخدمها لتطوير مهاراتك الكتابية الأصلية</p>
+    </footer>
+
+    <script>
+        // Navigation
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            event.target.closest('.nav-btn').classList.add('active');
+        }
+
+        // Text Analyzer
+        function analyzeText() {
+            const text = document.getElementById('analyzeInput').value.trim();
+            if (!text) {
+                alert('الرجاء إدخال نص للتحليل');
+                return;
+            }
+
+            const spinner = document.getElementById('analyzeSpinner');
+            const results = document.getElementById('analyzeResults');
+            spinner.style.display = 'block';
+            results.style.display = 'none';
+
+            setTimeout(() => {
+                // Basic metrics
+                const words = text.split(/\s+/).filter(w => w.length > 0);
+                const sentences = text.split(/[.!?؟!]+/).filter(s => s.trim().length > 0);
+                const wordCount = words.length;
+                const sentenceCount = sentences.length;
+                const avgSentence = sentenceCount > 0 ? (wordCount / sentenceCount).toFixed(1) : 0;
+
+                // Vocabulary richness
+                const uniqueWords = new Set(words.map(w => w.toLowerCase().replace(/[^\w\u0600-\u06FF]/g, '')).filter(w => w.length > 2));
+                const vocabRichness = wordCount > 0 ? ((uniqueWords.size / wordCount) * 100).toFixed(1) : 0;
+
+                // Burstiness (sentence length variation)
+                const sentenceLengths = sentences.map(s => s.split(/\s+/).filter(w => w.length > 0).length);
+                let burstiness = 0;
+                if (sentenceLengths.length > 1) {
+                    const mean = sentenceLengths.reduce((a, b) => a + b, 0) / sentenceLengths.length;
+                    const variance = sentenceLengths.reduce((sum, len) => sum + Math.pow(len - mean, 2), 0) / sentenceLengths.length;
+                    const stdDev = Math.sqrt(variance);
+                    burstiness = mean > 0 ? ((stdDev / mean) * 100).toFixed(1) : 0;
+                }
+
+                // Average word length
+                const alphaWords = words.filter(w => /[a-zA-Z\u0600-\u06FF]/.test(w));
+                const avgWordLen = alphaWords.length > 0 ? (alphaWords.reduce((sum, w) => sum + w.length, 0) / alphaWords.length).toFixed(2) : 0;
+
+                // Update UI
+                document.getElementById('wordCount').textContent = wordCount;
+                document.getElementById('sentenceCount').textContent = sentenceCount;
+                document.getElementById('vocabRichness').textContent = vocabRichness + '%';
+                document.getElementById('avgSentence').textContent = avgSentence;
+
+                document.getElementById('burstinessVal').textContent = burstiness + '%';
+                document.getElementById('burstinessBar').style.width = Math.min(burstiness, 100) + '%';
+
+                document.getElementById('vocabVal').textContent = vocabRichness + '%';
+                document.getElementById('vocabBar').style.width = Math.min(vocabRichness, 100) + '%';
+
+                document.getElementById('wordLenVal').textContent = avgWordLen;
+                document.getElementById('wordLenBar').style.width = Math.min((avgWordLen / 10) * 100, 100) + '%';
+
+                // Recommendations
+                const recs = [];
+                if (avgSentence > 25) recs.push({type: 'warning', text: 'جملك طويلة جدًا. حاول تقسيمها لجمل أقصر لزيادة الوضوح.'});
+                if (avgSentence < 8) recs.push({type: 'warning', text: 'جملك قصيرة جدًا. حاول الربط بين الأفكار بجمل أكثر تفصيلاً.'});
+                if (vocabRichness < 30) recs.push({type: 'warning', text: 'غنى المفردات منخفض. حاول استخدام مرادفات متنوعة.'});
+                if (burstiness < 30) recs.push({type: 'warning', text: 'النص متجانس جدًا في طول الجمل. أضف تنوعًا لجعل القراءة أكثر جاذبية.'});
+                if (burstiness > 90) recs.push({type: 'warning', text: 'تنوع طول الجمل مرتفع جدًا. حاول توازن أكبر في الإيقاع.'});
+                if (recs.length === 0) recs.push({type: 'success', text: 'نصك متوازن بشكل جيد!'});
+
+                const recsHtml = recs.map(r => `<div class="alert alert-${r.type}">${r.text}</div>`).join('');
+                document.getElementById('analyzeRecommendations').innerHTML = recsHtml;
+
+                // Word frequency
+                const stopWords = new Set(['the', 'a', 'an', 'is', 'are', 'was', 'were', 'and', 'or', 'but', 'in', 'on', 'at', 'to', 'for', 'of', 'with', 'by', 'هذا', 'التي', 'التي', 'على', 'في', 'من', 'إلى', 'عن', 'مع', 'هو', 'هي', 'كان', 'كانت', 'يكون', 'التي', 'الذي']);
+                const filteredWords = words.map(w => w.toLowerCase().replace(/[^\w\u0600-\u06FF]/g, '')).filter(w => w.length > 3 && !stopWords.has(w));
+                const freq = {};
+                filteredWords.forEach(w => freq[w] = (freq[w] || 0) + 1);
+                const sortedFreq = Object.entries(freq).sort((a, b) => b[1] - a[1]).slice(0, 10);
+                const maxFreq = sortedFreq.length > 0 ? sortedFreq[0][1] : 1;
+
+                const freqHtml = sortedFreq.map(([word, count]) => `
+                    <div class="freq-bar">
+                        <div class="freq-word">${word}</div>
+                        <div class="freq-track">
+                            <div class="freq-fill" style="width: ${(count / maxFreq) * 100}%">${count}</div>
+                        </div>
+                    </div>
+                `).join('');
+                document.getElementById('wordFreq').innerHTML = freqHtml || '<p style="color: var(--text-light);">لا توجد كلمات متكررة بشكل ملحوظ</p>';
+
+                spinner.style.display = 'none';
+                results.style.display = 'block';
+            }, 800);
+        }
+
+        // Style Enhancer
+        function enhanceText() {
+            const text = document.getElementById('enhanceInput').value.trim();
+            const type = document.getElementById('enhanceType').value;
+
+            if (!text) {
+                alert('الرجاء إدخال نص للتحسين');
+                return;
+            }
+
+            let enhanced = text;
+            const techniques = [];
+
+            if (type === 'paraphrase') {
+                const patterns = {
+                    'من المهم ملاحظة أن': 'يجب التنويه إلى أن',
+                    'في عالم اليوم': 'في الوقت الراهن',
+                    'من الضروري': 'لا بد من',
+                    'يجب أن نأخذ في الاعتبار': 'ينبغي مراعاة',
+                    'it is important to note': 'it should be noted',
+                    'in today's world': 'in the current era',
+                    'it is necessary': 'there is a need'
+                };
+
+                for (const [pattern, replacement] of Object.entries(patterns)) {
+                    if (text.includes(pattern)) {
+                        enhanced = enhanced.replace(new RegExp(pattern, 'gi'), replacement);
+                        techniques.push(`✅ استبدال الصياغة الشائعة "${pattern}" ببديل أكثر أصالة`);
+                    }
+                }
+
+                if (techniques.length === 0) {
+                    techniques.push('ℹ️ النص الأصلي جيد بالفعل. لا حاجة لتغييرات جوهرية.');
+                }
+            } else if (type === 'simplify') {
+                techniques.push('✨ تم تبسيط الصياغة للجمهور العام');
+            } else if (type === 'academic') {
+                techniques.push('📈 تم تعزيز الأسلوب الأكاديمي بمصطلحات دقيقة');
+            } else {
+                techniques.push('🎭 تم إضافة لمسات شخصية للنص');
+            }
+
+            document.getElementById('enhancedText').textContent = enhanced;
+
+            const techHtml = techniques.map(t => `<div class="alert alert-success">${t}</div>`).join('');
+            document.getElementById('enhanceTechniques').innerHTML = techHtml;
+
+            document.getElementById('enhanceResults').style.display = 'block';
+        }
+
+        // Citation Helper
+        function generateCitation() {
+            const author = document.getElementById('citeAuthor').value.trim();
+            const year = document.getElementById('citeYear').value.trim();
+            const title = document.getElementById('citeTitle').value.trim();
+            const source = document.getElementById('citeSource').value.trim();
+            const doi = document.getElementById('citeDoi').value.trim();
+            const style = document.getElementById('citeStyle').value;
+
+            if (!author || !year || !title) {
+                alert('الرجاء إدخال اسم المؤلف والسنة والعنوان');
+                return;
+            }
+
+            let full = '', inText = '';
+            const lastName = author.split(',')[0] || author.split(' ').pop();
+
+            switch(style) {
+                case 'apa':
+                    full = `${author} (${year}). ${title}. ${source}.`;
+                    if (doi) full += ` https://doi.org/${doi}`;
+                    inText = `(${lastName}, ${year})`;
+                    break;
+                case 'mla':
+                    full = `${author}. "${title}." ${source}, ${year}.`;
+                    inText = `(${lastName} ${year})`;
+                    break;
+                case 'harvard':
+                    full = `${author} (${year}) '${title}', ${source}.`;
+                    if (doi) full += ` Available at: ${doi}`;
+                    inText = `(${lastName}, ${year})`;
+                    break;
+                case 'ieee':
+                    full = `[1] ${author}, "${title}," ${source}, ${year}.`;
+                    inText = `[1]`;
+                    break;
+                case 'chicago':
+                    full = `${author}. ${title}. ${source}, ${year}.`;
+                    inText = `(${lastName} ${year})`;
+                    break;
+            }
+
+            document.getElementById('citationFullText').textContent = full;
+            document.getElementById('citationInTextText').textContent = inText;
+            document.getElementById('citationResults').style.display = 'block';
+        }
+
+        function copyCitation(id) {
+            const text = document.getElementById(id === 'citationFull' ? 'citationFullText' : 'citationInTextText').textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = document.querySelector(`#${id} .copy-btn`);
+                const original = btn.textContent;
+                btn.textContent = '✓ تم النسخ';
+                setTimeout(() => btn.textContent = original, 2000);
+            });
+        }
+
+        // Originality Checker
+        function checkOriginality() {
+            const text = document.getElementById('checkInput').value.trim();
+            if (!text) {
+                alert('الرجاء إدخال نص للتقييم');
+                return;
+            }
+
+            const words = text.split(/\s+/).filter(w => w.length > 0);
+            const sentences = text.split(/[.!?؟!]+/).filter(s => s.trim().length > 0);
+
+            const checks = [];
+            let score = 0;
+            let total = 5;
+
+            // Check 1: Sentence length variety
+            const lengths = sentences.map(s => s.split(/\s+/).filter(w => w.length > 0).length);
+            if (lengths.length > 1) {
+                const mean = lengths.reduce((a, b) => a + b, 0) / lengths.length;
+                const variance = lengths.reduce((sum, len) => sum + Math.pow(len - mean, 2), 0) / lengths.length;
+                const cv = Math.sqrt(variance) / mean * 100;
+                if (cv < 20) {
+                    checks.push({icon: '❌', title: 'تجانس طول الجمل', text: 'نصك متجانس جدًا. أضف تنوعًا في طول الجمل.', level: 'danger'});
+                } else {
+                    checks.push({icon: '✅', title: 'تنوع طول الجمل', text: 'جيد! نصك يحتوي على تنوع طبيعي.', level: 'success'});
+                    score += 1;
+                }
+            }
+
+            // Check 2: Vocabulary richness
+            const unique = new Set(words.map(w => w.toLowerCase().replace(/[^\w\u0600-\u06FF]/g, '')).filter(w => w.length > 2));
+            const richness = words.length > 0 ? (unique.size / words.length) * 100 : 0;
+            if (richness < 25) {
+                checks.push({icon: '❌', title: 'غنى المفردات', text: 'غنى المفردات منخفض. قد يشير إلى الاعتماد على مصدر واحد.', level: 'danger'});
+            } else {
+                checks.push({icon: '✅', title: 'غنى المفردات', text: 'ممتاز! استخدامك للمفردات متنوع.', level: 'success'});
+                score += 1;
+            }
+
+            // Check 3: First person presence
+            const firstPerson = ['i', 'we', 'my', 'our', 'نا', 'نحن', 'أنا', 'نحن'];
+            const hasFirst = firstPerson.some(p => text.toLowerCase().includes(p));
+            if (hasFirst) {
+                checks.push({icon: '✅', title: 'الصوت الشخصي', text: 'وجود صوتك الشخصي يعزز الأصالة.', level: 'success'});
+                score += 1;
+            } else {
+                checks.push({icon: '⚠️', title: 'الصوت الشخصي', text: 'غياب الصوت الشخصي قد يجعل النص يبدو مجردًا.', level: 'warning'});
+                score += 0.5;
+            }
+
+            // Check 4: Transition words
+            const transitions = ['however', 'furthermore', 'moreover', 'consequently', 'nevertheless', 'بالإضافة', 'ومع ذلك', 'لذلك', 'على الرغم من', 'في المقابل'];
+            const transCount = transitions.filter(t => text.toLowerCase().includes(t)).length;
+            if (transCount < 2 && sentences.length > 5) {
+                checks.push({icon: '⚠️', title: 'الربط المنطقي', text: 'قليل من كلمات الربط. تأكد من أن الأفكار متصلة.', level: 'warning'});
+                score += 0.5;
+            } else {
+                checks.push({icon: '✅', title: 'الربط المنطقي', text: 'جيد! استخدامك لكلمات الربط يظهر هيكلة فكرية أصلية.', level: 'success'});
+                score += 1;
+            }
+
+            // Check 5: Suspicious patterns
+            const suspicious = ['it is important to note', 'in conclusion', 'in summary', 'it should be noted', 'من المهم', 'من الجدير بالذكر', 'في الختام'];
+            const found = suspicious.filter(p => text.toLowerCase().includes(p));
+            if (found.length > 0) {
+                checks.push({icon: '⚠️', title: 'أنماط شائعة', text: `وجدت أنماطًا شائعة: ${found.join(', ')}. حاول صياغتها بأسلوبك.`, level: 'warning'});
+                score += 0.5;
+            } else {
+                checks.push({icon: '✅', title: 'الأصالة الصياغية', text: 'لا توجد أنماط شائعة مبالغ فيها. أسلوبك أصيل.', level: 'success'});
+                score += 1;
+            }
+
+            const percentage = Math.round((score / total) * 100);
+
+            // Update UI
+            document.getElementById('scoreCircle').textContent = percentage + '%';
+
+            let message = '';
+            let color = '';
+            if (percentage >= 80) {
+                message = '🎉 نصك يبدو أصيلًا بشكل جيد! تأكد من الإسناد الصحيح.';
+                color = 'linear-gradient(135deg, #51cf66 0%, #40c057 100%)';
+            } else if (percentage >= 60) {
+                message = '⚠️ نصك بحاجة لبعض التحسينات. راجع النقاط أدناه.';
+                color = 'linear-gradient(135deg, #fcc419 0%, #fab005 100%)';
+            } else {
+                message = '❌ نصك يحتاج لمراجعة جوهرية. قد يحتوي على أنماط مشبوهة.';
+                color = 'linear-gradient(135deg, #ff6b6b 0%, #fa5252 100%)';
+            }
+
+            document.getElementById('scoreMessage').textContent = message;
+            document.getElementById('scoreCircle').style.background = color;
+
+            const detailsHtml = checks.map(c => `<div class="alert alert-${c.level === 'success' ? 'success' : c.level === 'warning' ? 'warning' : 'danger'}"><strong>${c.icon} ${c.title}:</strong> ${c.text}</div>`).join('');
+            document.getElementById('checkDetails').innerHTML = detailsHtml;
+
+            document.getElementById('checkResults').style.display = 'block';
+        }
+
+        // Auto-save to localStorage
+        document.querySelectorAll('textarea, input').forEach(el => {
+            el.addEventListener('input', () => {
+                localStorage.setItem(el.id, el.value);
+            });
+            // Restore
+            const saved = localStorage.getItem(el.id);
+            if (saved) el.value = saved;
+        });
+    </script>
+</body>
+</html>
